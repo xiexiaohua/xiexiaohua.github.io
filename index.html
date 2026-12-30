@@ -130,11 +130,6 @@
     width: 34px;
     flex: none;
   }
-  .contact a.reveal { position: relative; display: inline-block; cursor: pointer; }
-  .contact a.reveal .full { visibility: hidden; }
-  .contact a.reveal .masked { position: absolute; left: 0; top: 0; white-space: nowrap; }
-  .contact a.reveal.shown .masked { visibility: hidden; }
-  .contact a.reveal.shown .full { visibility: visible; }
 
   /* Sections */
   main { padding-top: 26px; }
@@ -243,8 +238,6 @@
 
   @media print {
     @page { size: A4; margin: 13mm 14mm; }
-    .contact a.reveal .masked { display: none; }
-    .contact a.reveal .full { visibility: visible; }
     body { background: #fff; font-size: 9.5pt; line-height: 1.6; }
     .toolbar { display: none !important; }
     body::after { display: none; }
@@ -286,8 +279,8 @@
       <p class="role-line"><span class="role-primary">产研负责人（CTO / CIO）</span><span class="role-sep">· </span><span class="role-alt">研发总监 / 研发经理 / 架构师</span></p>
     </div>
     <div class="contact">
-      <div><span class="label">电话</span><a class="reveal" href="#contact" data-kind="tel" data-parts="137|1799|1828" title="点击显示并复制完整号码"><span class="masked">137****1828</span><span class="full"></span></a></div>
-      <div><span class="label">邮箱</span><a class="reveal" href="#contact" data-kind="mailto" data-parts="xiexiaohua|_dev@163.com" title="点击显示并复制完整邮箱"><span class="masked">xie***@163.com</span><span class="full"></span></a></div>
+      <div><span class="label">电话</span><span>137****1828</span></div>
+      <div><span class="label">邮箱</span><span>xie***@163.com</span></div>
       <div><span class="label">城市</span>北京</div>
       <div><span class="label">经验</span>21 年 · 最大管理 50 人</div>
     </div>
@@ -522,21 +515,6 @@
 </div>
 <script>
 (function () {
-  document.querySelectorAll('a.reveal').forEach(function (el) {
-    var full = el.getAttribute('data-parts').split('|').join('');
-    var target = el.querySelector('.full');
-    if (target) target.textContent = full;
-    el.addEventListener('click', function (e) {
-      e.preventDefault();
-      el.classList.add('shown');
-      el.setAttribute('href', (el.getAttribute('data-kind') === 'tel' ? 'tel:' : 'mailto:') + full);
-      el.setAttribute('title', '已显示完整信息（可点击复制或拨打）');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(full).catch(function () {});
-      }
-    });
-  });
-
   var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
   if (tocLinks.length) {
     var updateToc = function () {
